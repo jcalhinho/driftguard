@@ -141,7 +141,7 @@ jobs:
 
 The job fails and lists the pages to review in its summary; GitHub emails you about the failure.
 
-## Rules covered (53)
+## Rules covered (77)
 
 Every rule links to the provider's official announcement, carries the date the change took
 effect, and ships with examples and counter-examples that the test suite checks.
@@ -149,10 +149,15 @@ effect, and ships with examples and counter-examples that the test suite checks.
 | Provider | Breaking change | Severity | Effective |
 |---|---|---|---|
 | Anthropic | [Retired Claude model — requests to it fail](https://platform.claude.com/docs/en/about-claude/model-deprecations) | 🔴 critical | — |
+| Anthropic | [Claude Mythos Preview is deprecated — retirement date to be announced](https://platform.claude.com/docs/en/about-claude/model-deprecations) | 🟠 warning | 2026-06-09 |
+| Anthropic | [Claude Opus 4.5 is deprecated — requests fail from 2027-01-22](https://platform.claude.com/docs/en/about-claude/model-deprecations) | 🟠 warning | 2026-11-23 |
+| Anthropic | [Claude Sonnet 4.5 is deprecated — requests fail from 2026-11-30](https://platform.claude.com/docs/en/about-claude/model-deprecations) | 🟠 warning | 2026-09-30 |
 | Apple | [The Dark Sky API is shut down](https://developer.apple.com/weatherkit/get-started/) | 🔴 critical | 2023-03-31 |
 | AWS | [Deprecated AWS Lambda runtime (no patches; updates get blocked)](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html#runtimes-deprecated) | 🟠 warning | — |
 | AWS | [AWS SDK for JavaScript v2 (aws-sdk) reached end of support](https://aws.amazon.com/blogs/developer/announcing-end-of-support-for-aws-sdk-for-javascript-v2/) | 🟠 warning | 2025-09-08 |
 | AWS | [S3 path-style URLs are deprecated (unsupported for buckets created after 2020-09-30)](https://aws.amazon.com/blogs/aws/amazon-s3-path-deprecation-plan-the-rest-of-the-story/) | 🔵 info | — |
+| Cohere | [Retired Cohere model — requests fail](https://docs.cohere.com/docs/deprecations) | 🔴 critical | 2026-04-04 |
+| Cohere | [Deprecated Cohere model or endpoint (Command 2024, Generate, Summarize, Connectors)](https://docs.cohere.com/docs/deprecations) | 🟠 warning | 2025-09-15 |
 | Firebase | [Firebase Dynamic Links is shut down (all links return 404)](https://firebase.google.com/support/dynamic-links-faq) | 🔴 critical | 2025-08-25 |
 | Firebase | [FCM legacy HTTP/XMPP APIs are shut down](https://firebase.google.com/docs/cloud-messaging/send/v1-api) | 🔴 critical | 2024-07-22 |
 | GitHub | [Authenticating with ?access_token= in the URL is no longer supported](https://developer.github.com/changes/2020-02-10-deprecating-auth-through-query-param/) | 🔴 critical | — |
@@ -163,16 +168,24 @@ effect, and ships with examples and counter-examples that the test suite checks.
 | GitHub | [The OAuth password grant flow is disabled](https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps) | 🔴 critical | — |
 | Google | [Gemini 1.0 and 1.5 models are shut down (requests return 404)](https://ai.google.dev/gemini-api/docs/deprecations) | 🔴 critical | 2025-09-24 |
 | Google | [Gemini 2.0 Flash models are shut down](https://ai.google.dev/gemini-api/docs/deprecations) | 🔴 critical | 2026-06-01 |
+| Google | [Retired Google embedding model — requests fail](https://ai.google.dev/gemini-api/docs/deprecations) | 🔴 critical | 2026-08-10 |
+| Google | [Retired Gemini model (preview, Live, TTS or computer use) — requests fail](https://ai.google.dev/gemini-api/docs/deprecations) | 🔴 critical | 2026-11-17 |
 | Google | [The Google Image Charts API (chart.googleapis.com/chart) is shut down](https://developers.google.com/chart/image) | 🔴 critical | — |
+| Google | [Retired Imagen, Veo or Gemini image/video preview model — requests fail](https://ai.google.dev/gemini-api/docs/deprecations) | 🔴 critical | 2026-10-22 |
 | Google | [Google Optimize has been shut down](https://support.google.com/optimize/answer/12979939) | 🔴 critical | 2023-09-30 |
 | Google | [The PaLM API (text-bison, chat-bison) is shut down](https://ai.google.dev/gemini-api/docs/migrate) | 🔴 critical | — |
 | Google | [Universal Analytics (UA-… properties, analytics.js) stopped processing data](https://support.google.com/analytics/answer/11583528) | 🔴 critical | 2023-07-01 |
+| Google | [gemini-2.5-flash-image shuts down on 2027-03-15](https://ai.google.dev/gemini-api/docs/deprecations) | 🟠 warning | 2027-03-15 |
+| Google | [gemini-3.1-flash-lite shuts down on 2027-05-07](https://ai.google.dev/gemini-api/docs/deprecations) | 🟠 warning | 2027-05-07 |
 | Google | [The google-generativeai / @google/generative-ai SDKs are deprecated and unsupported](https://ai.google.dev/gemini-api/docs/migrate) | 🟠 warning | 2025-11-30 |
 | Google | [The Google Sign-In platform library (gapi.auth2) is deprecated](https://developers.google.com/identity/sign-in/web/deprecation-and-sunset) | 🟠 warning | 2023-03-31 |
+| Google | [gemini-embedding-001 shuts down on 2028-05-14](https://ai.google.dev/gemini-api/docs/deprecations) | 🔵 info | 2028-05-14 |
 | IEX | [IEX Cloud is shut down](https://en.wikipedia.org/wiki/Investors_Exchange) | 🔴 critical | 2024-08-31 |
 | Meta | [The Instagram Basic Display API is shut down](https://developers.facebook.com/blog/post/2024/09/04/update-on-instagram-basic-display-api/) | 🔴 critical | 2024-12-04 |
 | Microsoft | [Azure AD Graph (graph.windows.net) is retired](https://learn.microsoft.com/en-us/graph/migrate-azure-ad-graph-overview) | 🔴 critical | 2025-08-31 |
 | Microsoft | [ADAL authentication libraries are out of support](https://learn.microsoft.com/en-us/entra/identity-platform/msal-migration) | 🟠 warning | 2023-06-30 |
+| Mistral | [Retired Mistral model — requests fail](https://docs.mistral.ai/getting-started/models/models_overview/) | 🔴 critical | 2026-10-31 |
+| Mistral | [Mistral Large 3, Medium 3.5 and Voxtral 26.0x models retire on 2027-04-30](https://docs.mistral.ai/getting-started/models/models_overview/) | 🟠 warning | 2026-10-31 |
 | MongoDB | [Atlas Data API, App Services and Device Sync are shut down](https://www.mongodb.com/docs/atlas/app-services/deprecation/) | 🔴 critical | 2025-09-30 |
 | OpenAI | [The Assistants API is shut down](https://developers.openai.com/api/docs/assistants/migration) | 🔴 critical | 2026-08-26 |
 | OpenAI | [chatgpt-4o-latest is shut down](https://developers.openai.com/api/docs/deprecations) | 🔴 critical | 2026-02-17 |
@@ -189,7 +202,18 @@ effect, and ships with examples and counter-examples that the test suite checks.
 | OpenAI | [o1-preview (2025-07-28) and o1-mini (2025-10-27) are shut down](https://developers.openai.com/api/docs/deprecations) | 🔴 critical | 2025-10-27 |
 | OpenAI | [gpt-4o-realtime-preview / gpt-4o-audio-preview are shut down](https://developers.openai.com/api/docs/deprecations) | 🔴 critical | 2026-05-07 |
 | OpenAI | [The Realtime API beta interface is shut down](https://developers.openai.com/api/docs/deprecations) | 🔴 critical | 2026-05-12 |
+| OpenAI | [OpenAI image, video or audio model shut down in 2026 — requests fail](https://developers.openai.com/api/docs/deprecations) | 🔴 critical | 2026-10-23 |
+| OpenAI | [OpenAI text and reasoning model shut down in 2025–2026 — requests fail](https://developers.openai.com/api/docs/deprecations) | 🔴 critical | 2026-10-23 |
+| OpenAI | [gpt-5.1, gpt-5.3-codex and gpt-5.4-nano shut down on 2027-04-01](https://developers.openai.com/api/docs/deprecations) | 🟠 warning | 2027-04-01 |
+| OpenAI | [GPT-5 (base, mini, nano, pro), o3 and o3-pro shut down on 2026-12-11](https://developers.openai.com/api/docs/deprecations) | 🟠 warning | 2026-12-11 |
+| OpenAI | [gpt-image-1-mini, gpt-image-1.5 and chatgpt-image-latest shut down on 2026-12-01](https://developers.openai.com/api/docs/deprecations) | 🟠 warning | 2026-12-01 |
+| OpenAI | [gpt-image-2 shuts down on 2027-02-10](https://developers.openai.com/api/docs/deprecations) | 🟠 warning | 2027-02-10 |
+| OpenAI | [Dated GPT-4o and GPT-4.1 snapshots shut down on 2027-01-14](https://developers.openai.com/api/docs/deprecations) | 🟠 warning | 2027-01-14 |
+| OpenAI | [The /v1/prompts endpoint and the Evals API shut down on 2026-11-30](https://developers.openai.com/api/docs/deprecations) | 🟠 warning | 2026-11-30 |
+| OpenAI | [First-generation gpt-realtime and gpt-audio models shut down on 2027-01-20](https://developers.openai.com/api/docs/deprecations) | 🟠 warning | 2027-01-20 |
 | OpenAI | [Pre-1.0 OpenAI SDK interface (openai.ChatCompletion.create, OpenAIApi) was removed](https://github.com/openai/openai-python/discussions/742) | 🟠 warning | 2023-11-06 |
+| OpenAI | [tts-1, tts-1-hd and gpt-4o-mini-tts shut down on 2027-01-06](https://developers.openai.com/api/docs/deprecations) | 🟠 warning | 2027-01-06 |
+| OpenAI | [whisper-1, the gpt-4o transcription models and /v1/audio/translations shut down on 2027-02-26](https://developers.openai.com/api/docs/deprecations) | 🟠 warning | 2027-02-26 |
 | SendGrid | [The v2 Web API with username/password (api_user) is retired](https://www.twilio.com/docs/sendgrid/for-developers/sending-email/upgrade-your-authentication-method-to-api-keys) | 🟠 warning | — |
 | Slack | [files.upload is retired](https://docs.slack.dev/changelog/2024-04-a-better-way-to-upload-files-is-here-to-stay/) | 🔴 critical | 2025-11-12 |
 | Slack | [channels.*, groups.*, im.* and mpim.* methods are retired](https://api.slack.com/changelog/2020-01-deprecating-antecedents-to-the-conversations-api) | 🔴 critical | 2021-02-24 |

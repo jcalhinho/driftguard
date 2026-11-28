@@ -266,6 +266,288 @@ rules:
     migration: https://github.com/openai/openai-python/discussions/742
     since: '2026-09-28'
 
+  - id: openai-retired-text-models-2026
+    provider: OpenAI
+    title: OpenAI text and reasoning model shut down in 2025–2026 — requests fail
+    severity: critical
+    effective: '2026-10-23'
+    patterns:
+      - '\bgpt-3\.5-turbo(?:-(?:0125|1106|instruct|completions))?(?![\w.-])'
+      - '(?<![\w.-])(?:babbage|davinci)-002\b'
+      - '\bgpt-4(?:-0613|-0314|-0613-completions|-completions)?(?![\w.-])'
+      - '\bgpt-4-0125-preview\b'
+      - '\bgpt-4-turbo(?:-2024-04-09|-completions)?(?![\w.-])'
+      - '\bgpt-4\.1-nano(?:-2025-04-14)?(?![\w.-])'
+      - '\bgpt-4o-2024-05-13\b'
+      - '[''"]o1(?:-2024-12-17)?[''"]'
+      - '\bo1-2024-12-17\b'
+      - '\bo1-pro(?:-2025-03-19)?(?![\w.-])'
+      - '\bo3-mini(?:-2025-01-31)?(?![\w.-])'
+      - '\bo4-mini(?:-2025-04-16)?(?![\w.-])'
+      - '\b(?:o3|o4-mini)-deep-research(?:-2025-06-26)?(?![\w.-])'
+      - '\bgpt-5(?:\.1)?-chat-latest\b'
+      - '\bgpt-5\.[23]-chat-latest\b'
+      - '\bgpt-5-codex(?![\w.-])'
+      - '\bgpt-5\.1-codex(?:-max|-mini)?(?![\w.-])'
+      - '\bgpt-5\.2-codex(?![\w.-])'
+      - '\bcomputer-use-preview(?:-2025-03-11)?(?![\w.-])'
+      - '\bgpt-4o(?:-mini)?-search-preview(?:-2025-03-11)?(?![\w.-])'
+      - '\bgpt-5\.4-cyber(?![\w.-])'
+      - '\btext-moderation-(?:007|stable|latest)\b'
+    examples:
+      - 'model="gpt-3.5-turbo"'
+      - 'model="gpt-3.5-turbo-instruct"'
+      - 'model="gpt-4"'
+      - 'model="gpt-4-0613"'
+      - 'model="gpt-4-turbo"'
+      - 'model="gpt-4-0125-preview"'
+      - 'model="gpt-4.1-nano"'
+      - 'model="o1"'
+      - 'model="o1-pro"'
+      - 'model="o3-mini"'
+      - 'model="o4-mini-2025-04-16"'
+      - 'model="ft:ft-o4-mini-2025-04-16:acme::abc"'
+      - 'model="o3-deep-research"'
+      - 'model="gpt-5-chat-latest"'
+      - 'model="gpt-5.1-codex-max"'
+      - 'model="computer-use-preview"'
+      - 'model="gpt-4o-search-preview-2025-03-11"'
+      - 'model="text-moderation-latest"'
+      - 'engine="davinci-002"'
+    counter_examples:
+      - 'model="gpt-4o"'
+      - 'model="gpt-4o-mini"'
+      - 'model="gpt-4.1"'
+      - 'model="gpt-4-turbo-preview"'
+      - 'model="gpt-5.6-sol"'
+      - 'model="gpt-5.1"'
+      - 'model="omni-moderation-latest"'
+      - 'o1 = compute(a, b)'
+      - 'model="gpt-3.5-turbo-0613"'
+    fix_hint: Move to a current model (gpt-6.1-sol, gpt-6.1-terra or gpt-6-luna); OpenAI's deprecations page gives the replacement for each one. Fine-tuned models follow their base model's schedule.
+    migration: https://developers.openai.com/api/docs/deprecations
+    since: '2026-11-28'
+
+  - id: openai-retired-media-models-2026
+    provider: OpenAI
+    title: OpenAI image, video or audio model shut down in 2026 — requests fail
+    severity: critical
+    effective: '2026-10-23'
+    patterns:
+      - '\bgpt-image-1(?![\w.-])'
+      - '\bsora-2(?:-pro)?(?:-2025-\d\d-\d\d)?(?![\w.-])'
+      - '/v1/videos\b'
+      - '\bgpt-4o-mini-(?:realtime|audio)-preview\b'
+      - '\bgpt-(?:audio|realtime)-mini-2025-10-06\b'
+    examples:
+      - 'client.images.generate(model="gpt-image-1", prompt=p)'
+      - 'model="sora-2-pro"'
+      - 'fetch("https://api.openai.com/v1/videos", opts)'
+      - 'model="gpt-4o-mini-realtime-preview"'
+      - 'model="gpt-realtime-mini-2025-10-06"'
+    counter_examples:
+      - 'model="gpt-image-1-mini"'
+      - 'model="gpt-image-1.5"'
+      - 'model="gpt-image-2.6-flare"'
+      - 'model="gpt-realtime-mini-2025-12-15"'
+    fix_hint: Images → gpt-image-2.6-sunburst or gpt-image-2.6-flare; realtime/audio → gpt-realtime-2.1-mini or gpt-audio-1.5. The Videos API and Sora 2 have no one-to-one replacement.
+    migration: https://developers.openai.com/api/docs/deprecations
+    since: '2026-11-28'
+
+  - id: openai-prompts-evals-api-shutdown
+    provider: OpenAI
+    title: The /v1/prompts endpoint and the Evals API shut down on 2026-11-30
+    severity: warning
+    effective: '2026-11-30'
+    shutdown: '2026-11-30'
+    patterns:
+      - '/v1/(?:prompts|evals)\b'
+      - '\bclient\.evals\.'
+    examples:
+      - 'requests.get("https://api.openai.com/v1/prompts/pmpt_123")'
+      - 'run = client.evals.runs.create(eval_id, data_source=ds)'
+    counter_examples:
+      - 'client.responses.create(model="gpt-6.1-sol", input=prompt)'
+    fix_hint: Move prompt content into your application code; for evals, OpenAI points to Promptfoo.
+    migration: https://developers.openai.com/api/docs/deprecations
+    since: '2026-11-28'
+
+  - id: openai-gpt-image-1x-deprecated
+    provider: OpenAI
+    title: gpt-image-1-mini, gpt-image-1.5 and chatgpt-image-latest shut down on 2026-12-01
+    severity: warning
+    effective: '2026-12-01'
+    shutdown: '2026-12-01'
+    patterns:
+      - '\bgpt-image-1-mini(?![\w.-])'
+      - '\bgpt-image-1\.5(?:-2025-12-16)?(?![\w.-])'
+      - '\bchatgpt-image-latest\b'
+    examples:
+      - 'model="gpt-image-1-mini"'
+      - 'model="gpt-image-1.5-2025-12-16"'
+      - 'model="chatgpt-image-latest"'
+    counter_examples:
+      - 'model="gpt-image-2.6-sunburst"'
+    fix_hint: Move to gpt-image-2.6-sunburst or gpt-image-2.6-flare.
+    migration: https://developers.openai.com/api/docs/deprecations
+    since: '2026-11-28'
+
+  - id: openai-gpt-5-o3-deprecated
+    provider: OpenAI
+    title: GPT-5 (base, mini, nano, pro), o3 and o3-pro shut down on 2026-12-11
+    severity: warning
+    effective: '2026-12-11'
+    shutdown: '2026-12-11'
+    patterns:
+      - '\bgpt-5(?:-(?:mini|nano))?(?:-2025-08-07)?(?![\w.-])'
+      - '\bgpt-5-pro(?:-2025-10-06)?(?![\w.-])'
+      - '[''"]o3(?:-2025-04-16)?[''"]'
+      - '\bo3-2025-04-16\b'
+      - '\bo3-pro(?:-2025-06-10)?(?![\w.-])'
+    examples:
+      - 'model="gpt-5"'
+      - 'model="gpt-5-mini-2025-08-07"'
+      - 'model="gpt-5-nano"'
+      - 'model="gpt-5-pro"'
+      - 'model="o3"'
+      - 'model="o3-pro"'
+    counter_examples:
+      - 'model="gpt-5.1"'
+      - 'model="gpt-5-codex"'
+      - 'model="gpt-5-chat-latest"'
+      - 'model="o3-mini"'
+      - 'model="gpt-6.1-sol"'
+    fix_hint: gpt-5, gpt-5-pro, o3 and o3-pro → gpt-6.1-sol (pro → reasoning.mode pro on the Responses API); gpt-5-mini → gpt-6.1-terra; gpt-5-nano → gpt-6-luna.
+    migration: https://developers.openai.com/api/docs/deprecations
+    since: '2026-11-28'
+
+  - id: openai-tts-models-deprecated
+    provider: OpenAI
+    title: tts-1, tts-1-hd and gpt-4o-mini-tts shut down on 2027-01-06
+    severity: warning
+    effective: '2027-01-06'
+    shutdown: '2027-01-06'
+    patterns:
+      - '\btts-1(?:-hd)?(?![\w.-])'
+      - '\bgpt-4o-mini-tts(?:-2025-\d\d-\d\d)?(?![\w.-])'
+    examples:
+      - 'client.audio.speech.create(model="tts-1", voice="alloy", input=t)'
+      - 'model="tts-1-hd"'
+      - 'model="gpt-4o-mini-tts-2025-12-15"'
+    counter_examples:
+      - 'model="gpt-realtime-2.1-mini"'
+    fix_hint: Move to gpt-realtime-2.1-mini.
+    migration: https://developers.openai.com/api/docs/deprecations
+    since: '2026-11-28'
+
+  - id: openai-gpt4o-gpt41-snapshots-deprecated
+    provider: OpenAI
+    title: Dated GPT-4o and GPT-4.1 snapshots shut down on 2027-01-14
+    severity: warning
+    effective: '2027-01-14'
+    shutdown: '2027-01-14'
+    patterns:
+      - '\bgpt-4o-2024-(?:08-06|11-20)\b'
+      - '\bgpt-4o-mini-2024-07-18\b'
+      - '\bgpt-4\.1(?:-mini)?-2025-04-14\b'
+    examples:
+      - 'model="gpt-4o-2024-08-06"'
+      - 'model="gpt-4o-mini-2024-07-18"'
+      - 'model="gpt-4.1-mini-2025-04-14"'
+    counter_examples:
+      - 'model="gpt-4o"'
+      - 'model="gpt-4.1-nano-2025-04-14"'
+    fix_hint: Move to gpt-6-luna.
+    migration: https://developers.openai.com/api/docs/deprecations
+    since: '2026-11-28'
+
+  - id: openai-realtime-audio-models-deprecated
+    provider: OpenAI
+    title: First-generation gpt-realtime and gpt-audio models shut down on 2027-01-20
+    severity: warning
+    effective: '2027-01-20'
+    shutdown: '2027-01-20'
+    patterns:
+      - '\bgpt-(?:realtime|audio)(?:-2025-08-28)?(?![\w.-])'
+      - '\bgpt-(?:realtime|audio)-mini(?:-2025-12-15)?(?![\w.-])'
+      - '\bgpt-4o(?:-mini)?-(?:realtime|audio)(?![\w.-])'
+      - '\bgpt-4o-mini-transcribe-2025-03-20\b'
+    examples:
+      - 'model="gpt-realtime"'
+      - 'model="gpt-audio-2025-08-28"'
+      - 'model="gpt-realtime-mini"'
+      - 'model="gpt-4o-mini-audio"'
+      - 'model="gpt-4o-mini-transcribe-2025-03-20"'
+    counter_examples:
+      - 'model="gpt-realtime-2.1"'
+      - 'model="gpt-audio-1.5"'
+      - 'model="gpt-4o-realtime-preview"'
+      - 'model="gpt-realtime-mini-2025-10-06"'
+    fix_hint: Realtime → gpt-realtime-2.1 or gpt-realtime-2.1-mini; audio → gpt-audio-1.5.
+    migration: https://developers.openai.com/api/docs/deprecations
+    since: '2026-11-28'
+
+  - id: openai-gpt-image-2-deprecated
+    provider: OpenAI
+    title: gpt-image-2 shuts down on 2027-02-10
+    severity: warning
+    effective: '2027-02-10'
+    shutdown: '2027-02-10'
+    patterns:
+      - '\bgpt-image-2(?:-2026-04-21)?(?![\w.-])'
+    examples:
+      - 'model="gpt-image-2"'
+    counter_examples:
+      - 'model="gpt-image-2.6-flare"'
+    fix_hint: Move to gpt-image-2.6-sunburst or gpt-image-2.6-flare.
+    migration: https://developers.openai.com/api/docs/deprecations
+    since: '2026-11-28'
+
+  - id: openai-whisper-transcribe-deprecated
+    provider: OpenAI
+    title: whisper-1, the gpt-4o transcription models and /v1/audio/translations shut down on 2027-02-26
+    severity: warning
+    effective: '2027-02-26'
+    shutdown: '2027-02-26'
+    patterns:
+      - '\bwhisper-1\b'
+      - '\bgpt-4o-transcribe(?:-diarize)?(?![\w.-])'
+      - '\bgpt-4o-mini-transcribe(?:-2025-12-15)?(?![\w.-])'
+      - '/v1/audio/translations\b'
+      - '\.audio\.translations\.create\('
+    examples:
+      - 'client.audio.transcriptions.create(model="whisper-1", file=f)'
+      - 'model="gpt-4o-transcribe-diarize"'
+      - 'model="gpt-4o-mini-transcribe"'
+      - 'client.audio.translations.create(model=m, file=f)'
+    counter_examples:
+      - 'model="gpt-transcribe"'
+      - 'model="gpt-4o-mini-transcribe-2025-03-20"'
+    fix_hint: Transcription → gpt-live-transcribe or gpt-transcribe; /v1/audio/translations → /v1/realtime/translations.
+    migration: https://developers.openai.com/api/docs/deprecations
+    since: '2026-11-28'
+
+  - id: openai-gpt-5-1-family-deprecated
+    provider: OpenAI
+    title: gpt-5.1, gpt-5.3-codex and gpt-5.4-nano shut down on 2027-04-01
+    severity: warning
+    effective: '2027-04-01'
+    shutdown: '2027-04-01'
+    patterns:
+      - '\bgpt-5\.1(?:-2025-11-13)?(?![\w.-])'
+      - '\bgpt-5\.3-codex(?![\w.-])'
+      - '\bgpt-5\.4-nano(?:-2026-03-17)?(?![\w.-])'
+    examples:
+      - 'model="gpt-5.1"'
+      - 'model="gpt-5.3-codex"'
+      - 'model="gpt-5.4-nano-2026-03-17"'
+    counter_examples:
+      - 'model="gpt-5.1-codex"'
+      - 'model="gpt-5.4"'
+    fix_hint: gpt-5.1 and gpt-5.3-codex → gpt-6-sol; gpt-5.4-nano → gpt-6-luna.
+    migration: https://developers.openai.com/api/docs/deprecations
+    since: '2026-11-28'
+
   # ───────────────────────────── Anthropic ─────────────────────────────
 
   - id: anthropic-retired-models
@@ -521,6 +803,139 @@ rules:
     fix_hint: Render charts/QR codes client-side (Google Charts JS, Chart.js) or with a library.
     migration: https://developers.google.com/chart/image
     since: '2026-09-28'
+
+  - id: google-gemini-retired-models
+    provider: Google
+    title: Retired Gemini model (preview, Live, TTS or computer use) — requests fail
+    severity: critical
+    effective: '2026-11-17'
+    patterns:
+      - '\bgemini-3-pro-preview(?![\w.-])'
+      - '\bgemini-3\.1-flash-lite-preview(?![\w.-])'
+      - '\bgemini-3\.1-flash-(?:tts|live)-preview(?![\w.-])'
+      - '\bgemini-2\.5-pro-preview-(?:03-25|05-06|06-05)\b'
+      - '\bgemini-2\.5-flash-preview-(?:05-20|09-25)\b'
+      - '\bgemini-2\.5-flash-lite-preview-09-2025\b'
+      - '\bgemini-2\.5-computer-use-preview-10-2025\b'
+      - '\bgemini-2\.5-(?:flash|pro)-preview-tts\b'
+      - '\bgemini-2\.5-flash-native-audio-preview-12-2025\b'
+      - '\bgemini-live-2\.5-flash-preview\b'
+      - '\bgemini-robotics-er-1\.[56]-preview\b'
+      - '\bdeep-research-pro-preview-12-2025\b'
+      - '\bantigravity-preview-05-2026\b'
+    examples:
+      - 'model="gemini-3-pro-preview"'
+      - 'model="gemini-2.5-pro-preview-05-06"'
+      - 'model="gemini-2.5-flash-preview-09-25"'
+      - 'model="gemini-2.5-flash-preview-tts"'
+      - 'model="gemini-live-2.5-flash-preview"'
+      - 'model="gemini-3.1-flash-live-preview"'
+    counter_examples:
+      - 'model="gemini-3.1-pro-preview"'
+      - 'model="gemini-2.5-pro"'
+      - 'model="gemini-2.5-flash"'
+      - 'model="gemini-3.8-flash"'
+    fix_hint: Text → gemini-3.8-flash or gemini-3.1-pro-preview; Live → gemini-3.8-live; TTS → gemini-3.8-flash-tts. Dates are the Gemini API's; Vertex AI publishes its own schedule.
+    migration: https://ai.google.dev/gemini-api/docs/deprecations
+    since: '2026-11-28'
+
+  - id: google-gemini-embedding-retired
+    provider: Google
+    title: Retired Google embedding model — requests fail
+    severity: critical
+    effective: '2026-08-10'
+    patterns:
+      - '(?<![\w.-])text-embedding-004\b'
+      - '(?<![\w.-])embedding-(?:001|2-preview|gecko-001)\b'
+      - '\bgemini-embedding-exp(?:-03-07)?(?![\w.-])'
+    examples:
+      - 'genai.embed_content(model="models/text-embedding-004", content=t)'
+      - 'model="models/embedding-001"'
+      - 'model="gemini-embedding-exp-03-07"'
+    counter_examples:
+      - 'model="gemini-embedding-001"'
+      - 'model="gemini-embedding-2"'
+      - 'model="text-embedding-3-small"'
+    fix_hint: Move to gemini-embedding-2 (embeddings are not compatible across models — re-embed your corpus).
+    migration: https://ai.google.dev/gemini-api/docs/deprecations
+    since: '2026-11-28'
+
+  - id: google-imagen-veo-retired
+    provider: Google
+    title: Retired Imagen, Veo or Gemini image/video preview model — requests fail
+    severity: critical
+    effective: '2026-10-22'
+    patterns:
+      - '\bimagen-3\.0-generate-002\b'
+      - '\bimagen-4\.0-(?:ultra-|fast-)?generate-(?:001|preview-06-06)\b'
+      - '\bveo-(?:2\.0|3\.0)-(?:fast-)?generate-(?:001|preview)\b'
+      - '\bveo-3\.1-(?:lite-|fast-)?generate-preview\b'
+      - '\bgemini-omni-flash-preview\b'
+      - '\bgemini-(?:2\.5-flash|3\.1-flash|3-pro)-image-preview\b'
+    examples:
+      - 'model="imagen-4.0-generate-001"'
+      - 'model="imagen-3.0-generate-002"'
+      - 'model="veo-3.0-fast-generate-001"'
+      - 'model="veo-3.1-generate-preview"'
+      - 'model="gemini-2.5-flash-image-preview"'
+    counter_examples:
+      - 'model="gemini-2.5-flash-image"'
+      - 'model="gemini-omni-1.1-flash"'
+      - 'model="gemini-nano-banana-2.1"'
+    fix_hint: Images → gemini-nano-banana-2.1 or gemini-3-pro-image; video → gemini-omni-1.1-flash. Dates are the Gemini API's; Vertex AI publishes its own schedule.
+    migration: https://ai.google.dev/gemini-api/docs/deprecations
+    since: '2026-11-28'
+
+  - id: google-gemini-2-5-flash-image-deprecated
+    provider: Google
+    title: gemini-2.5-flash-image shuts down on 2027-03-15
+    severity: warning
+    effective: '2027-03-15'
+    shutdown: '2027-03-15'
+    patterns:
+      - '\bgemini-2\.5-flash-image(?![\w.-])'
+    examples:
+      - 'model="gemini-2.5-flash-image"'
+    counter_examples:
+      - 'model="gemini-2.5-flash-image-preview"'
+      - 'model="gemini-3.1-flash-lite-image"'
+    fix_hint: Move to gemini-3.1-flash-lite-image.
+    migration: https://ai.google.dev/gemini-api/docs/deprecations
+    since: '2026-11-28'
+
+  - id: google-gemini-3-1-flash-lite-deprecated
+    provider: Google
+    title: gemini-3.1-flash-lite shuts down on 2027-05-07
+    severity: warning
+    effective: '2027-05-07'
+    shutdown: '2027-05-07'
+    patterns:
+      - '\bgemini-3\.1-flash-lite(?![\w.-])'
+    examples:
+      - 'model="gemini-3.1-flash-lite"'
+    counter_examples:
+      - 'model="gemini-3.1-flash-lite-preview"'
+      - 'model="gemini-3.1-flash-lite-image"'
+      - 'model="gemini-3.5-flash-lite"'
+    fix_hint: Move to gemini-3.5-flash-lite.
+    migration: https://ai.google.dev/gemini-api/docs/deprecations
+    since: '2026-11-28'
+
+  - id: google-gemini-embedding-001-deprecated
+    provider: Google
+    title: gemini-embedding-001 shuts down on 2028-05-14
+    severity: info
+    effective: '2028-05-14'
+    shutdown: '2028-05-14'
+    patterns:
+      - '\bgemini-embedding-001\b'
+    examples:
+      - 'model="gemini-embedding-001"'
+    counter_examples:
+      - 'model="gemini-embedding-2"'
+    fix_hint: Plan the move to gemini-embedding-2 (requires re-embedding your corpus).
+    migration: https://ai.google.dev/gemini-api/docs/deprecations
+    since: '2026-11-28'
 
   # ───────────────────────────── Stripe ─────────────────────────────
 
@@ -878,6 +1293,103 @@ rules:
     fix_hint: Switch to the Instagram API with Instagram Login (requires a Professional account).
     migration: https://developers.facebook.com/blog/post/2024/09/04/update-on-instagram-basic-display-api/
     since: '2026-09-28'
+
+  # ───────────────────────────── Mistral ─────────────────────────────
+
+  - id: mistral-retired-models
+    provider: Mistral
+    title: Retired Mistral model — requests fail
+    severity: critical
+    effective: '2026-10-31'
+    patterns:
+      # Dated IDs only: the "-latest" aliases move to the newest model.
+      - '(?<![\w.-])mistral-(?:large-24(?:02|07|11)|medium-(?:2312|2505|2508)|small-(?:2402|2409|2501|2503|2506)|saba-2502|moderation-2411|ocr-(?:2503|2505|4-0))(?![\w.-])'
+      - '(?<![\w.-])(?:pixtral-(?:12b-2409|large-2411)|ministral-[38]b-2410|codestral-2501|voxtral-mini-2507)(?![\w.-])'
+      - '(?<![\w.-])(?:devstral-(?:small-25(?:05|07)|medium-2507|2512)|labs-devstral-small-2512|magistral-(?:medium|small)-25(?:06|07|09))(?![\w.-])'
+      - '(?<![\w.-])(?:labs-leanstral-(?:2603|1-5)|labs-mistral-small-creative)(?![\w.-])'
+      - '(?<![\w.-])(?:open-mistral-nemo(?:-2407)?|open-mistral-7b|open-mixtral-8x(?:7|22)b|open-codestral-mamba)(?![\w.-])'
+    examples:
+      - 'client.chat.complete(model="mistral-large-2411", messages=m)'
+      - 'model="open-mixtral-8x7b"'
+      - 'model="open-mistral-nemo"'
+      - 'model="magistral-medium-2509"'
+      - 'model="mistral-small-2506"'
+      - 'model="pixtral-12b-2409"'
+    counter_examples:
+      - 'model="mistral-large-latest"'
+      - 'model="mistral-small-latest"'
+      - 'model="mistral-medium-3-5"'
+      - 'model="codestral-latest"'
+    fix_hint: Move to a current model (Mistral Large 4, Mistral Small 4, Ministral 3 or OCR 4.1); Mistral's models page gives the replacement for each one.
+    migration: https://docs.mistral.ai/getting-started/models/models_overview/
+    since: '2026-11-28'
+
+  - id: mistral-models-retiring-2027-04
+    provider: Mistral
+    title: Mistral Large 3, Medium 3.5 and Voxtral 26.0x models retire on 2027-04-30
+    severity: warning
+    effective: '2026-10-31'
+    shutdown: '2027-04-30'
+    patterns:
+      - '(?<![\w.-])(?:mistral-large-2512|mistral-medium-3-5|voxtral-mini-(?:2602|transcribe-realtime-2602|tts-2603))(?![\w.-])'
+    examples:
+      - 'model="mistral-large-2512"'
+      - 'model="mistral-medium-3-5"'
+      - 'model="voxtral-mini-tts-2603"'
+    counter_examples:
+      - 'model="mistral-medium-latest"'
+      - 'model="voxtral-mini-latest"'
+    fix_hint: Mistral Large 3 and Medium 3.5 → Mistral Large 4; Voxtral → its version 3 (Transcribe 3, Transcribe Realtime 3, Mini TTS 3).
+    migration: https://docs.mistral.ai/getting-started/models/models_overview/
+    since: '2026-11-28'
+
+  # ───────────────────────────── Cohere ─────────────────────────────
+
+  - id: cohere-retired-models
+    provider: Cohere
+    title: Retired Cohere model — requests fail
+    severity: critical
+    effective: '2026-04-04'
+    patterns:
+      - '\bembed-(?:english|english-light|multilingual)-v2\.0\b'
+      - '\brerank-(?:english|multilingual)-v2\.0\b'
+      - '\bc4ai-aya-(?:expanse|vision)-8b\b'
+    examples:
+      - 'co.embed(texts=t, model="embed-english-v2.0")'
+      - 'model="rerank-multilingual-v2.0"'
+      - 'model="c4ai-aya-expanse-8b"'
+    counter_examples:
+      - 'model="embed-v4.0"'
+      - 'model="embed-english-v3.0"'
+      - 'model="rerank-v3.5"'
+    fix_hint: Embeddings → embed-v4.0 (re-embed your corpus); rerank → rerank-v3.5; chat → command-a-03-2025 or command-r7b-12-2024.
+    migration: https://docs.cohere.com/docs/deprecations
+    since: '2026-11-28'
+
+  - id: cohere-legacy-models-endpoints-deprecated
+    provider: Cohere
+    title: Deprecated Cohere model or endpoint (Command 2024, Generate, Summarize, Connectors)
+    severity: warning
+    effective: '2025-09-15'
+    patterns:
+      - '\bcommand-r-03-2024\b'
+      - '\bcommand-r-plus-04-2024\b'
+      - 'model\s*=\s*[''"]command(?:-light|-r|-r-plus)?[''"]'
+      - 'api\.cohere\.(?:ai|com)/v1/(?:generate|summarize|connectors)\b'
+      - '\bco\.(?:generate|summarize)\('
+    examples:
+      - 'co.chat(message=q, model="command-r-plus")'
+      - 'model="command"'
+      - 'model="command-r-03-2024"'
+      - 'response = co.generate(prompt=p)'
+      - 'requests.post("https://api.cohere.ai/v1/summarize", json=body)'
+    counter_examples:
+      - 'model="command-a-03-2025"'
+      - 'model="command-r-08-2024"'
+      - 'subprocess.run(command="ls")'
+    fix_hint: Command → command-a-03-2025 (or command-r-08-2024 / command-r-plus-08-2024); Generate and Summarize → the Chat API.
+    migration: https://docs.cohere.com/docs/deprecations
+    since: '2026-11-28'
 
   # ───────────────────────────── Data & misc ─────────────────────────────
 
