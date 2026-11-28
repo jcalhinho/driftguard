@@ -9,7 +9,7 @@ page your code copies by hand — a price list, a log schema — changes ([Watch
 📄 src/llm.py
   🔴 [critical] L12   Retired Claude model — requests to it fail
          ↳ model="claude-3-opus-20240229"
-         💡 Move to a current model (claude-sonnet-4-6, claude-opus-4-8 or claude-haiku-4-5).
+         💡 Move to a current model (claude-sonnet-5-5, claude-opus-5-5 or claude-haiku-5-5).
          🔗 https://platform.claude.com/docs/en/about-claude/model-deprecations
 ```
 

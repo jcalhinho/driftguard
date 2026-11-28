@@ -711,7 +711,7 @@ footer .footer-links {
 <span class="file">📄 src/llm.py</span>
   <span class="severity-critical">🔴 [critical]</span> <span class="line-num">L12</span>   Retired Claude model — requests to it fail
          ↳ <span class="match">model="claude-3-opus-20240229"</span>
-         <span class="hint">💡 Move to claude-sonnet-4-6 or claude-opus-4-8.</span>
+         <span class="hint">💡 Move to claude-sonnet-5-5 or claude-opus-5-5.</span>
          <span class="link">🔗 https://platform.claude.com/docs/en/about-claude/model-deprecations</span>
 
 <span class="file">📄 .github/workflows/ci.yml</span>
@@ -892,7 +892,10 @@ const RULES = [
   {id:"openai-sdk-v0-interface",provider:"OpenAI",title:"Pre-1.0 OpenAI SDK interface was removed",severity:"warning",effective:"2023-11-06",patterns:[/\bopenai\.(?:ChatCompletion|Completion|Embedding|Image|Moderation|Audio|FineTune)\.a?(?:create|transcribe|translate)\(/,/\bnew OpenAIApi\(/,/\.createChatCompletion\(/],hint:"Upgrade to openai>=1.0 and use client.chat.completions.create().",migration:"https://github.com/openai/openai-python/discussions/742"},
 
   // ── Anthropic ──
-  {id:"anthropic-retired-models",provider:"Anthropic",title:"Retired Claude model — requests to it fail",severity:"critical",effective:"",patterns:[/(?<![\w.-])claude-(?:instant-)?[12](?:\.\d)?(?![\w.-])/,/(?<![\w.-])claude-3-(?:opus|sonnet|haiku)-2024\d{4}\b/,/(?<![\w.-])claude-3-5-(?:sonnet|haiku)-2024\d{4}\b/,/(?<![\w.-])claude-3-(?:5-sonnet|5-haiku|7-sonnet|opus)-latest\b/,/(?<![\w.-])claude-3-7-sonnet-20250219\b/,/(?<![\w.-])claude-(?:sonnet|opus)-4-20250514\b/,/(?<![\w.-])claude-opus-4-1-20250805\b/],hint:"Move to a current model (claude-sonnet-4-6, claude-opus-4-8 or claude-haiku-4-5).",migration:"https://platform.claude.com/docs/en/about-claude/model-deprecations"},
+  {id:"anthropic-retired-models",provider:"Anthropic",title:"Retired Claude model — requests to it fail",severity:"critical",effective:"",patterns:[/(?<![\w.-])claude-(?:instant-)?[12](?:\.\d)?(?![\w.-])/,/(?<![\w.-])claude-3-(?:opus|sonnet|haiku)-2024\d{4}\b/,/(?<![\w.-])claude-3-5-(?:sonnet|haiku)-2024\d{4}\b/,/(?<![\w.-])claude-3-(?:5-sonnet|5-haiku|7-sonnet|opus)-latest\b/,/(?<![\w.-])claude-3-7-sonnet-20250219\b/,/(?<![\w.-])claude-(?:sonnet|opus)-4-20250514\b/,/(?<![\w.-])claude-opus-4-1-20250805\b/],hint:"Move to a current model (claude-sonnet-5-5, claude-opus-5-5 or claude-haiku-5-5).",migration:"https://platform.claude.com/docs/en/about-claude/model-deprecations"},
+  {id:"anthropic-claude-sonnet-4-5-deprecated",provider:"Anthropic",title:"Claude Sonnet 4.5 is deprecated — requests fail from 2026-11-30",severity:"warning",effective:"2026-09-30",patterns:[/(?<![\w.-])claude-sonnet-4-5(?:-20250929)?(?![\w.-])/],hint:"Move to claude-sonnet-5-5.",migration:"https://platform.claude.com/docs/en/about-claude/model-deprecations"},
+  {id:"anthropic-claude-opus-4-5-deprecated",provider:"Anthropic",title:"Claude Opus 4.5 is deprecated — requests fail from 2027-01-22",severity:"warning",effective:"2026-11-23",patterns:[/(?<![\w.-])claude-opus-4-5(?:-20251101)?(?![\w.-])/],hint:"Move to claude-opus-5-5.",migration:"https://platform.claude.com/docs/en/about-claude/model-deprecations"},
+  {id:"anthropic-claude-mythos-preview-deprecated",provider:"Anthropic",title:"Claude Mythos Preview is deprecated — retirement date to be announced",severity:"warning",effective:"2026-06-09",patterns:[/(?<![\w.-])claude-mythos-preview(?![\w.-])/],hint:"Move to a current Mythos-class model (claude-mythos-5-2 or claude-fable-5-2).",migration:"https://platform.claude.com/docs/en/about-claude/model-deprecations"},
 
   // ── Google ──
   {id:"google-gemini-1x-models-shutdown",provider:"Google",title:"Gemini 1.0 and 1.5 models are shut down (requests return 404)",severity:"critical",effective:"2025-09-24",patterns:[/\bgemini-1\.[05]-(?:pro|flash)[\w.-]*/,/\bgemini-pro(?:-vision)?\b(?![\w.-])/],hint:"Use gemini-2.5-flash / gemini-2.5-pro or newer.",migration:"https://ai.google.dev/gemini-api/docs/deprecations"},
