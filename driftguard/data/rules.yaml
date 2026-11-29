@@ -279,7 +279,9 @@ rules:
       - '\bgpt-4-turbo(?:-2024-04-09|-completions)?(?![\w.-])'
       - '\bgpt-4\.1-nano(?:-2025-04-14)?(?![\w.-])'
       - '\bgpt-4o-2024-05-13\b'
-      - '[''"]o1(?:-2024-12-17)?[''"]'
+      # A bare "o1" string is often an id, not a model: only flag it where a model is set.
+      - '(?i:\bmodel\w*|\bengine)[''"]?\s*[:=]\s*[''"]o1(?:-2024-12-17)?[''"]'
+      - '[''"]openai/o1(?:-2024-12-17)?[''"]'
       - '\bo1-2024-12-17\b'
       - '\bo1-pro(?:-2025-03-19)?(?![\w.-])'
       - '\bo3-mini(?:-2025-01-31)?(?![\w.-])'
@@ -303,6 +305,9 @@ rules:
       - 'model="gpt-4-0125-preview"'
       - 'model="gpt-4.1-nano"'
       - 'model="o1"'
+      - '"model": "o1",'
+      - 'modelId: ''o1'','
+      - 'model: "openai/o1"'
       - 'model="o1-pro"'
       - 'model="o3-mini"'
       - 'model="o4-mini-2025-04-16"'
@@ -323,6 +328,8 @@ rules:
       - 'model="gpt-5.1"'
       - 'model="omni-moderation-latest"'
       - 'o1 = compute(a, b)'
+      - 'run({ session: "o1", models: ["deepseek-flash"] })'
+      - 'ids = ["o1", "o2"]'
       - 'model="gpt-3.5-turbo-0613"'
     fix_hint: Move to a current model (gpt-6.1-sol, gpt-6.1-terra or gpt-6-luna); OpenAI's deprecations page gives the replacement for each one. Fine-tuned models follow their base model's schedule.
     migration: https://developers.openai.com/api/docs/deprecations
@@ -401,7 +408,9 @@ rules:
     patterns:
       - '\bgpt-5(?:-(?:mini|nano))?(?:-2025-08-07)?(?![\w.-])'
       - '\bgpt-5-pro(?:-2025-10-06)?(?![\w.-])'
-      - '[''"]o3(?:-2025-04-16)?[''"]'
+      # Same as o1: a bare "o3" string is only a model where a model is set.
+      - '(?i:\bmodel\w*|\bengine)[''"]?\s*[:=]\s*[''"]o3(?:-2025-04-16)?[''"]'
+      - '[''"]openai/o3(?:-2025-04-16)?[''"]'
       - '\bo3-2025-04-16\b'
       - '\bo3-pro(?:-2025-06-10)?(?![\w.-])'
     examples:
@@ -410,6 +419,7 @@ rules:
       - 'model="gpt-5-nano"'
       - 'model="gpt-5-pro"'
       - 'model="o3"'
+      - '"model": "o3"'
       - 'model="o3-pro"'
     counter_examples:
       - 'model="gpt-5.1"'
@@ -417,6 +427,7 @@ rules:
       - 'model="gpt-5-chat-latest"'
       - 'model="o3-mini"'
       - 'model="gpt-6.1-sol"'
+      - 'step = "o3"'
     fix_hint: gpt-5, gpt-5-pro, o3 and o3-pro → gpt-6.1-sol (pro → reasoning.mode pro on the Responses API); gpt-5-mini → gpt-6.1-terra; gpt-5-nano → gpt-6-luna.
     migration: https://developers.openai.com/api/docs/deprecations
     since: '2026-11-28'

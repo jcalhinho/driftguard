@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "driftguard"
-version = "0.4.0"
+version = "0.4.1"
 description = "The Dependabot for APIs: find breaking API usage (deprecated endpoints, retired models, sunset SDKs) in your code."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -28,10 +28,10 @@ driftguard = "driftguard.cli:main"
 Homepage = "https://github.com/jcalhinho/driftguard"
 
 [tool.setuptools]
-packages = ["driftguard"]
+packages = ["driftguard", "driftguard.data"]
 
 [tool.setuptools.package-data]
-driftguard = ["data/*.yaml"]
+"driftguard.data" = ["*.yaml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
